@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="src/Blog.Domain/Blog.Domain.csproj" Id="a1e695a2-2644-48a7-92e4-1132d0ec8058" />
+  <Project Path="src/Blog.Infrastructure/Blog.Infrastructure.csproj" Id="a8f1db9e-9936-4a77-858a-804fafae986f" />
+  <Folder Name="/解决方案项/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Project Path="src/Blog.Api/Blog.Api.csproj" Id="0aa16724-ca3d-4e89-8e48-3bd6059b1f02" />
+  <Project Path="src/Blog.Application/Blog.Application.csproj" Id="3fd02a5d-0b79-49ab-8abc-0de75e303c53" />
+</Solution>

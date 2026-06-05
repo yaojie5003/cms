@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@plugin "@tailwindcss/typography";
+
+html {
+
+  background: #0a0a0a;
+
+  color: white;
+}
+
+.prose {
+
+  --tw-prose-body:
+    rgb(212 212 216);
+
+  --tw-prose-headings:
+    white;
+
+  --tw-prose-links:
+    white;
+
+  --tw-prose-code:
+    white;
+
+  --tw-prose-pre-bg:
+    rgb(17 24 39);
+}

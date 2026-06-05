@@ -1,0 +1,5 @@
+{
+  "$schema":    "node_modules/wrangler/config-schema.json",
+  "name": "developer-blog",
+  "compatibility_date": "2026-05-27"
+}

@@ -1,0 +1,7 @@
+.vscode
+logs
+dist
+node_modules
+.vite-cache
+.wrangler
+*.log

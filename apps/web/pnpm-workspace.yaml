@@ -1,0 +1,8 @@
+allowBuilds:
+  '@parcel/watcher': set this to true or false
+  better-sqlite3: true
+  es5-ext: true
+  esbuild: true
+  sharp: true
+  vue-demi: false
+  workerd: true

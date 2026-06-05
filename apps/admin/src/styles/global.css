@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vscode-bg: #1e1e1e;
+  --vscode-side: #252526;
+  --vscode-side-alt: #2d2d30;
+  --vscode-activity: #333333;
+  --vscode-editor: #1e1e1e;
+  --vscode-editor-line: #2a2d2e;
+  --vscode-tab: #2d2d2d;
+  --vscode-tab-active: #1e1e1e;
+  --vscode-border: #3c3c3c;
+  --vscode-border-soft: #2a2a2a;
+  --vscode-text: #cccccc;
+  --vscode-text-muted: #858585;
+  --vscode-text-faint: #6a6a6a;
+  --vscode-accent: #007acc;
+  --vscode-accent-strong: #3794ff;
+  --vscode-selection: #04395e;
+  --vscode-hover: #2a2d2e;
+  --vscode-input: #3c3c3c;
+  --vscode-status: #007acc;
+  --vscode-success: #89d185;
+  --vscode-warning: #cca700;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--vscode-bg);
+  color: var(--vscode-text);
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+* {
+  scrollbar-color: #555 transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #4f4f4f;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #686868;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.workbench-panel-title {
+  display: flex;
+  height: 35px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--vscode-border-soft);
+  padding: 0 10px 0 12px;
+  color: var(--vscode-text);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.vscode-input {
+  width: 100%;
+  border: 1px solid transparent;
+  background: var(--vscode-input);
+  color: var(--vscode-text);
+  outline: none;
+}
+
+.vscode-input:focus {
+  border-color: var(--vscode-accent);
+}
+
+.vscode-command-button {
+  border-radius: 2px;
+  background: var(--vscode-accent);
+  color: white;
+  font-weight: 600;
+  transition: background 120ms ease;
+}
+
+.vscode-command-button:hover {
+  background: var(--vscode-accent-strong);
+}
+
+.tab-btn {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--vscode-text-muted);
+  border-bottom: 2px solid transparent;
+  transition: 0.2s;
+}
+
+.tab-btn:hover {
+  color: white;
+}
+
+.tab-btn.active {
+  color: var(--vscode-text);
+  border-color: var(--vscode-accent);
+}

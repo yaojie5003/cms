@@ -1,0 +1,10 @@
+﻿global using Blog.Domain.Content.Aggregates;
+global using Dapper;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Extensions.Configuration;
+global using Npgsql;
+global using Blog.Application.Abstractions;
+global using Blog.Application.Contents.Queries.Models;
+global using Blog.Application.Search;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using Blog.Infrastructure.EntityConfigurations;
