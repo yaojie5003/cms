@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 
-export type WorkspaceTool = 'explorer' | 'search' | 'publish' | 'media' | 'graph' | 'settings' | 'none'
+export type WorkspaceTool = 'workspace' | 'preview' | 'graph' | 'publish' | 'search' | 'media' | 'settings'
+
+export type WorkspacePanel = 'workspace' | 'preview' | 'graph' | 'publish'
 
 export interface WorkspaceTab {
   id: string
@@ -54,7 +56,15 @@ const defaultNavGroups: WorkspaceNavGroup[] = [
 
 export const useWorkspaceStore = defineStore('workspace', {
   state: () => ({
-    activeTool: 'explorer' as WorkspaceTool,
+    activeTools: {
+      workspace: true,
+      preview: true,
+      graph: true,
+      publish: true,
+      search: false,
+      media: false,
+      settings: false,
+    } as Record<WorkspaceTool, boolean>,
     activeTag: '',
     sidebarCollapsed: false,
     navGroups: [...defaultNavGroups] as WorkspaceNavGroup[],
@@ -68,8 +78,6 @@ export const useWorkspaceStore = defineStore('workspace', {
       },
     ] as WorkspaceTab[],
     activeTabId: 'getting-started',
-    showPreview: true,
-    showGraph: true,
   }),
   getters: {
     activeTab(state): WorkspaceTab | null {
@@ -77,8 +85,8 @@ export const useWorkspaceStore = defineStore('workspace', {
     },
   },
   actions: {
-    setTool(tool: WorkspaceTool) {
-      this.activeTool = this.activeTool === tool ? 'none' : tool
+    toggleTool(tool: WorkspaceTool) {
+      this.activeTools[tool] = !this.activeTools[tool]
     },
     setActiveTab(tabId: string) {
       if (this.openTabs.some(tab => tab.id === tabId)) {
@@ -108,12 +116,6 @@ export const useWorkspaceStore = defineStore('workspace', {
     selectNavItem(item: WorkspaceNavItem) {
       if (item.disabled) return
       this.navActiveId = item.id
-    },
-    togglePreview() {
-      this.showPreview = !this.showPreview
-    },
-    toggleGraph() {
-      this.showGraph = !this.showGraph
     },
   },
 })

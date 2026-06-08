@@ -1,7 +1,7 @@
 <template>
   <section class="preview-pane">
     <div class="preview-header">预览</div>
-    <article class="preview-body" v-html="renderedHtml" />
+    <article class="preview-body" :class="{ constricted }" v-html="renderedHtml" />
   </section>
 </template>
 
@@ -11,6 +11,7 @@ import MarkdownIt from 'markdown-it'
 
 const props = defineProps<{
   markdown: string
+  constricted?: boolean
 }>()
 
 const md = new MarkdownIt({
@@ -42,7 +43,6 @@ const renderedHtml = computed(() => md.render(props.markdown || ''))
 }
 
 .preview-body {
-  max-width: 820px;
   margin: 14px 18px 32px;
   border: 1px solid var(--vscode-border);
   background: #f7f7f7;
@@ -51,6 +51,10 @@ const renderedHtml = computed(() => md.render(props.markdown || ''))
   font-size: 14px;
   line-height: 1.7;
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.25);
+}
+
+.preview-body.constricted {
+  max-width: 820px;
 }
 
 .preview-body :deep(h1) {

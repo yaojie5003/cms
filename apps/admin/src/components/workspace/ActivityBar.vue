@@ -1,12 +1,12 @@
 <template>
-  <nav class="activity-bar" aria-label="主导�?">
+  <nav class="activity-bar" aria-label="主导航">
     <button
       v-for="item in tools"
       :key="item.id"
       :title="item.label"
       class="activity-button"
-      :class="{ active: workspace.activeTool === item.id }"
-      @click="workspace.setTool(item.id)"
+      :class="{ active: workspace.activeTools[item.id] }"
+      @click="workspace.toggleTool(item.id)"
     >
       <span class="activity-icon">{{ item.icon }}</span>
     </button>
@@ -14,16 +14,15 @@
 </template>
 
 <script setup lang="ts">
-import { useWorkspaceStore, type WorkspaceTool } from '@/stores/workspace'
+import { useWorkspaceStore } from '@/stores/workspace'
 
 const workspace = useWorkspaceStore()
 
-const tools: Array<{ id: WorkspaceTool; label: string; icon: string }> = [
-  { id: 'explorer', label: '资源管理', icon: '�?' },
-  { id: 'search', label: '搜索', icon: '�? '},
-  { id: 'publish', label: '发布', icon: '�? '},
-  { id: 'media', label: '媒体', icon: '�?' },
-  { id: 'graph', label: '知识图谱', icon: '�?' },
+const tools = [
+  { id: 'workspace' as const, label: '资源管理', icon: '📁' },
+  { id: 'preview' as const,  label: '预览', icon: '👁️' },
+  { id: 'graph' as const,    label: '知识图谱', icon: '🔗' },
+  { id: 'publish' as const,  label: '发布', icon: '📦' },
 ]
 </script>
 
